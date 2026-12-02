@@ -1,0 +1,1418 @@
+/* ==========================================================================
+   VARIABLES Y BASE
+   ========================================================================== */
+:root {
+  --verde-fondo: #0f1f0f;
+  --verde-1: #1f4d12;
+  --verde-2: #2f7a1a;
+  --dorado: #d4af37;
+  --crema: #f3efe3;
+  --texto: #1a1a1a;
+  --blanco: #ffffff;
+  --f-texto: 'Montserrat', sans-serif;
+  --f-titulo: 'Cinzel', serif;
+  --f-editorial: 'Playfair Display', serif;
+  --f-caligrafia: 'Great Vibes', cursive;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Mantiene tu reinicio original fuera de los <dialog> de Bootstrap 6.0 */
+body,
+h1:where(:not(dialog *)),
+h2:where(:not(dialog *)),
+h3:where(:not(dialog *)),
+h4:where(:not(dialog *)),
+p:where(:not(dialog *)),
+ul:where(:not(dialog *)),
+ol:where(:not(dialog *)),
+figure:where(:not(dialog *)),
+label:where(:not(dialog *)) {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--f-texto);
+  background: var(--verde-fondo);
+  color: var(--blanco);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+a:where(:not(dialog *)) {
+  color: inherit;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 2px;
+}
+
+/* Ornamento dorado */
+.ornamento {
+  height: 22px;
+  border-top: 2px solid var(--dorado);
+  border-bottom: 2px solid var(--dorado);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='18'%3E%3Cpath d='M0 9Q10 0 20 9T40 9M0 9Q10 18 20 9T40 9' fill='none' stroke='%23d4af37' stroke-width='1.5'/%3E%3Ccircle cx='20' cy='9' r='2' fill='%23d4af37'/%3E%3C/svg%3E")
+    repeat-x center / 40px 18px;
+}
+
+/* ==========================================================================
+   1. HEADER / NAVEGACIÓN (ESCRITORIO BASE)
+   ========================================================================== */
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px 32px;
+  position: relative;
+  top: auto;
+  z-index: 10;
+  background: var(--verde-fondo);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+}
+
+.logo img {
+  height: 115px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: 16px;
+}
+
+.menu a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 114px;
+  height: 110px;
+  padding: 10px 8px;
+  gap: 8px;
+  border-radius: 26px;
+  font-size: .95rem;
+  font-weight: 600;
+  background: var(--verde-1);
+  border: 2px solid transparent;
+}
+
+.menu a img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  transition: transform .25s ease;
+}
+
+.menu a:hover img {
+  transform: scale(1.07);
+}
+
+.menu a:hover,
+.menu a.activo {
+  background: var(--verde-2);
+  border-color: var(--dorado);
+}
+
+.btn-reservar {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: 8px;
+  padding: 15px 28px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--verde-1), var(--verde-2));
+  white-space: nowrap;
+}
+
+.btn-reservar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, .4);
+}
+
+.hoja {
+  width: 22px;
+  height: 22px;
+  fill: #9be36b;
+  flex-shrink: 0;
+}
+
+.hamburguesa {
+  display: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.hamburguesa span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  margin: 5px 0;
+  background: var(--blanco);
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   2. BANNER TÍTULO
+   ========================================================================== */
+.banner h1 {
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  text-align: center;
+  font-size: 3rem;
+  padding: 16px 12px;
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   3. CONTENIDO PRINCIPAL (IMAGEN RECORTADA + FORMULARIO AMPLIADO + MAPA)
+   ========================================================================== */
+.contenido {
+  background-color: #f6f2e7;
+  color: var(--texto);
+  padding: 56px 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  border-left: 6px double var(--dorado);
+  border-right: 6px double var(--dorado);
+  background-image: url("img/fondo-izq.png"), url("img/fondo-der.png");
+  background-position: left top, right top;
+  background-size: auto 100%, auto 100%;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* Imagen izquierda más grande y equilibrada junto al formulario */
+.contacto-superior {
+  width: 100%;
+  max-width: 1340px;
+  display: grid;
+  grid-template-columns: 1.22fr 0.95fr;
+  gap: 38px;
+  align-items: center;
+}
+
+.contacto-imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.contacto-imagen img {
+  width: 100%;
+  height: auto;
+  max-height: 760px;
+  object-fit: contain;
+  object-position: center;
+  transform: scale(1.06);
+  mix-blend-mode: multiply;
+  display: block;
+}
+
+/* Formulario más grande con fondo verde y decoración incaica */
+.formulario {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  padding: 44px 38px 36px;
+  border-radius: 24px;
+  border: 1.5px solid rgba(212, 175, 55, 0.35);
+  background: linear-gradient(180deg, var(--verde-fondo) 0%, #173a11 50%, var(--verde-2) 100%);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .35);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Capa de símbolos incaicos/andinos negros y semitransparentes */
+.decoracion-andina {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.greca-inca {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 22px;
+  color: #000000;
+  opacity: 0.24;
+}
+
+.greca-top {
+  top: 0;
+}
+
+.greca-bottom {
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+.icono-andino {
+  position: absolute;
+  color: #000000;
+}
+
+/* Cóndor minimalista volando en diagonal (arriba a la derecha) */
+.condor-top-right {
+  top: -12px;
+  right: -18px;
+  width: 245px;
+  height: auto;
+  opacity: 0.22;
+}
+
+/* Llama andina minimalista (abajo a la izquierda) */
+.llama-bottom-left {
+  bottom: 10px;
+  left: -14px;
+  width: 215px;
+  height: auto;
+  opacity: 0.22;
+}
+
+/* Asegura que todos los textos e inputs queden por encima de los símbolos */
+.formulario > *:not(.decoracion-andina) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Encabezado sofisticado dentro del formulario */
+.formulario-cabecera {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.form-pregunta {
+  font-family: var(--f-editorial);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.95rem, 2.6vw, 2.45rem);
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+  color: #f3d266;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  margin-bottom: 8px;
+}
+
+.form-frase {
+  font-family: var(--f-editorial);
+  font-weight: 600;
+  font-size: clamp(1rem, 1.35vw, 1.16rem);
+  line-height: 1.4;
+  letter-spacing: 0.4px;
+  color: #dff7d4;
+}
+
+.form-separador {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.form-separador span {
+  width: 56px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+}
+
+.form-separador i {
+  font-style: normal;
+  font-size: 0.72rem;
+  color: var(--dorado);
+}
+
+/* Campos del formulario */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.formulario input,
+.formulario textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--texto);
+  font: inherit;
+  font-size: .95rem;
+  resize: vertical;
+  transition: .3s;
+}
+
+.formulario ::placeholder {
+  color: #7d7d7d;
+}
+
+.formulario input:focus,
+.formulario textarea:focus {
+  background: var(--blanco);
+  border-color: var(--dorado);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+  outline: none;
+}
+
+.formulario .invalido {
+  border-color: #e5534b;
+}
+
+.error {
+  color: #ffb4ae;
+  font-size: .78rem;
+  min-height: 1em;
+}
+
+.btn-continuar {
+  align-self: center;
+  margin-top: 4px;
+  padding: 13px 44px;
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  border-radius: 30px;
+  cursor: pointer;
+  background: var(--verde-2);
+  color: var(--blanco);
+  font: 700 .95rem var(--f-texto);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  transition: .3s;
+}
+
+.btn-continuar:hover {
+  background: var(--dorado);
+  border-color: var(--dorado);
+  color: var(--texto);
+  transform: translateY(-2px);
+}
+
+.btn-continuar:disabled {
+  opacity: .7;
+  cursor: wait;
+  transform: none;
+}
+
+.exito {
+  text-align: center;
+  color: #c8f7b5;
+  font-size: .88rem;
+  min-height: 1em;
+}
+
+/* Mapa + Otros Contactos */
+.otros {
+  width: 100%;
+  max-width: 1280px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.mapa iframe {
+  width: 100%;
+  height: 340px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+}
+
+.info h2 {
+  font-family: var(--f-titulo);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.35rem;
+  margin-bottom: 16px;
+}
+
+.lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lista li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: .92rem;
+}
+
+.lista li.copiable {
+  cursor: pointer;
+  border-radius: 8px;
+  transition: .3s;
+}
+
+.lista li.copiable:hover {
+  background: rgba(47, 122, 26, .12);
+}
+
+.lista svg {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--texto);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.redes {
+  display: flex;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.redes svg {
+  width: 28px;
+  height: 28px;
+  fill: var(--texto);
+  transition: .3s;
+}
+
+.redes a:hover svg {
+  fill: var(--verde-2);
+  transform: scale(1.15);
+}
+
+/* ==========================================================================
+   4. FOOTER
+   ========================================================================== */
+.footer {
+  padding-bottom: 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.2fr 1fr;
+  gap: 36px;
+  padding: 42px 32px 28px;
+  max-width: 1240px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.footer h3 {
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+}
+
+.footer a,
+.footer p,
+.footer-link-btn {
+  display: block;
+  font-size: .82rem;
+  margin-bottom: 8px;
+}
+
+.footer-link-btn {
+  width: 100%;
+  text-align: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: .82rem;
+  color: inherit;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.footer a:hover,
+.footer-link-btn:hover {
+  color: var(--dorado);
+}
+
+.f-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.f-marca img {
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.redes-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 16px;
+  width: 100%;
+}
+
+.redes-footer svg {
+  fill: var(--blanco);
+  width: 32px;
+  height: 32px;
+}
+
+.redes-footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.redes-footer a:hover svg {
+  fill: var(--dorado);
+}
+
+.footer a.libro,
+.footer button.libro {
+  display: inline-block;
+  margin-top: 10px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.libro img {
+  width: 74px;
+  height: auto;
+  display: block;
+  transition: .3s;
+}
+
+.libro:hover img {
+  transform: translateY(-3px);
+}
+
+.footer-base {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px 32px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-base .copy {
+  text-align: left;
+  font-size: .75rem;
+  padding: 0;
+  margin: 0;
+  color: rgba(255, 255, 255, .85);
+}
+
+.pagos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagos span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .3px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
+  user-select: none;
+}
+
+.pagos .pago-visa {
+  background: #ffffff;
+  color: #1a1f71;
+  font-style: italic;
+  font-weight: 800;
+  font-size: .82rem;
+}
+
+.pagos .pago-mc {
+  background: #1c1c1c;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, .18);
+}
+
+.pagos .pago-mc i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.pagos .pago-mc i:first-child {
+  background: #eb001b;
+}
+
+.pagos .pago-mc i:last-of-type {
+  background: #f79e1b;
+  margin-left: -6px;
+  opacity: .9;
+}
+
+.pagos .pago-yape {
+  background: #742284;
+  color: #ffffff;
+}
+
+.pagos .pago-plin {
+  background: linear-gradient(135deg, #00c4b4, #0095d9);
+  color: #ffffff;
+}
+
+.pagos .pago-bcp {
+  background: #002a8d;
+  color: #ffffff;
+  border-bottom: 3px solid #ff7800;
+}
+
+/* ==========================================================================
+   5. INTERACTIVIDAD (JS)
+   ========================================================================== */
+.toast-nativa {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 100;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: .85rem;
+  font-weight: 600;
+  background: var(--verde-2);
+  color: var(--blanco);
+  border: 1px solid var(--dorado);
+  transition: .3s;
+}
+
+.toast-nativa.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.btn-subir {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--dorado);
+  cursor: pointer;
+  background: var(--verde-1);
+  color: var(--blanco);
+  font-size: 1.2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s;
+}
+
+.btn-subir.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.btn-subir:hover {
+  background: var(--dorado);
+  color: var(--texto);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.chip {
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font: 500 .74rem var(--f-texto);
+  background: rgba(0, 0, 0, 0.16);
+  color: var(--blanco);
+  border: 1px solid rgba(255, 255, 255, .45);
+  transition: .25s;
+}
+
+.chip:hover {
+  border-color: var(--dorado);
+  background: rgba(212, 175, 55, 0.16);
+}
+
+.chip.activo {
+  background: var(--dorado);
+  color: var(--texto);
+  border-color: var(--dorado);
+  font-weight: 600;
+}
+
+.chip.chip-otro {
+  border-style: dashed;
+  border-color: rgba(212, 175, 55, 0.8);
+  color: #f3d266;
+}
+
+.chip.chip-otro.activo {
+  border-style: solid;
+  color: var(--texto);
+}
+
+.contador {
+  color: #cfe9c4;
+  font-size: .7rem;
+  text-align: right;
+}
+
+.estado {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: .7rem;
+  font-weight: 600;
+}
+
+.estado.abierto {
+  background: #d6f0c8;
+  color: #1d5a0c;
+}
+
+.estado.cerrado {
+  background: #f3d3d0;
+  color: #8a1f17;
+}
+
+/* ==========================================================================
+   6. ESTILO POR DEFECTO DE BOOTSTRAP 6.0 PARA <dialog>
+   (Usa :where() para ceder prioridad automáticamente si cargas Bootstrap 6 CSS)
+   ========================================================================== */
+:where(dialog.dialog) {
+  margin: auto;
+  padding: 0;
+  width: min(92vw, 560px);
+  max-height: 90vh;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: #212529;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.25);
+}
+
+:where(dialog.dialog)::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+:where(dialog.dialog.dialog-fullscreen) {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+:where(dialog.dialog[open]) {
+  display: flex;
+  flex-direction: column;
+}
+
+:where(.dialog-header) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #dee2e6;
+}
+
+:where(.dialog-title) {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0;
+  color: #212529;
+}
+
+:where(.dialog-body) {
+  padding: 1.25rem;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+:where(.dialog-footer) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid #dee2e6;
+}
+
+:where(dialog .btn-close) {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #000000;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.55;
+}
+
+:where(dialog .btn-close)::before {
+  content: "×";
+}
+
+:where(dialog .btn-close:hover) {
+  opacity: 0.9;
+}
+
+:where(dialog .mb-3) { margin-bottom: 1rem; }
+:where(dialog .mb-0) { margin-bottom: 0; }
+:where(dialog .row) { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+:where(dialog .col-sm-5),
+:where(dialog .col-sm-6),
+:where(dialog .col-sm-7) { flex: 1 1 200px; }
+
+:where(dialog .form-label) {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #212529;
+}
+
+:where(dialog .form-control),
+:where(dialog .form-select) {
+  display: block;
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #212529;
+  background-color: #ffffff;
+  border: 1px solid #ced4da;
+  border-radius: 0.375rem;
+  transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+:where(dialog .form-control:focus),
+:where(dialog .form-select:focus) {
+  border-color: #86b7fe;
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+:where(dialog .form-field) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+:where(dialog .check) {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: #0d6efd;
+}
+
+:where(dialog .btn-solid) {
+  display: inline-block;
+  padding: 0.45rem 0.95rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  border-radius: 0.375rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: filter .15s ease-in-out;
+}
+
+:where(dialog .btn-solid:hover) {
+  filter: brightness(0.92);
+}
+
+:where(dialog .btn-solid.theme-primary) {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  color: #ffffff;
+}
+
+:where(dialog .btn-solid.theme-secondary) {
+  background-color: #6c757d;
+  border-color: #6c757d;
+  color: #ffffff;
+}
+
+:where(dialog .btn-solid.theme-success),
+:where(dialog .btn-success) {
+  background-color: #198754;
+  border-color: #198754;
+  color: #ffffff;
+}
+
+:where(dialog .alert-success) {
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  background-color: #d1e7dd;
+  color: #0f5132;
+  border: 1px solid #badbcc;
+  font-size: 0.92rem;
+}
+
+:where(dialog .d-none) {
+  display: none !important;
+}
+
+/* ==========================================================================
+   7. ADAPTACIÓN RESPONSIVE
+   ========================================================================== */
+
+/* 1. PANTALLAS EXTRA ANCHAS (desde 1441px) */
+@media (min-width: 1441px) {
+  .header,
+  .footer-grid,
+  .footer-base {
+    max-width: 1440px;
+  }
+
+  .banner h1 {
+    font-size: 3.3rem;
+  }
+
+  .contenido {
+    padding: 64px 96px;
+  }
+
+  .contacto-superior,
+  .otros {
+    max-width: 1360px;
+    gap: 56px;
+  }
+}
+
+/* 2. LAPTOPS Y PANTALLAS MEDIANAS (hasta 1280px) */
+@media (max-width: 1280px) {
+  .header {
+    padding: 16px 24px;
+    gap: 16px;
+  }
+
+  .logo img {
+    height: 95px;
+  }
+
+  .menu {
+    gap: 12px;
+  }
+
+  .menu a {
+    width: 98px;
+    height: 94px;
+    padding: 8px 6px;
+    font-size: .86rem;
+  }
+
+  .menu a img {
+    width: 46px;
+    height: 46px;
+  }
+
+  .btn-reservar {
+    padding: 12px 22px;
+    font-size: .95rem;
+  }
+
+  .banner h1 {
+    font-size: 2.6rem;
+  }
+
+  .contenido {
+    padding: 48px 44px;
+  }
+
+  .contacto-superior {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 28px;
+  }
+
+  .contacto-imagen img {
+    transform: scale(1.03);
+  }
+
+  .formulario {
+    padding: 36px 28px 30px;
+  }
+
+  .otros {
+    gap: 32px;
+  }
+
+  .footer-grid,
+  .footer-base {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+
+/* 3. TABLETS (hasta 992px) */
+@media (max-width: 992px) {
+  .header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+  }
+
+  .logo img {
+    height: 92px;
+  }
+
+  .menu {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .menu a {
+    width: 92px;
+    height: 88px;
+    padding: 8px 6px;
+    border-radius: 22px;
+    font-size: .82rem;
+  }
+
+  .menu a img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .banner h1 {
+    font-size: 2.25rem;
+  }
+
+  .contenido {
+    padding: 40px 24px;
+    background-image: url("img/fondo-hojas.png");
+    background-size: cover;
+    background-position: center;
+  }
+
+  .contacto-superior {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .contacto-imagen {
+    max-width: 580px;
+    width: 100%;
+  }
+
+  .contacto-imagen img {
+    transform: none;
+  }
+
+  .formulario {
+    max-width: 640px;
+    width: 100%;
+  }
+
+  .otros {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 640px;
+  }
+
+  .mapa iframe {
+    height: 300px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    padding: 34px 24px 26px;
+  }
+
+  .footer-base {
+    padding: 14px 24px 0;
+  }
+}
+
+/* 4. CELULARES (hasta 768px) */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    gap: 10px;
+  }
+
+  .logo {
+    order: 1;
+  }
+
+  .logo img {
+    height: 68px;
+  }
+
+  .btn-reservar {
+    order: 2;
+    padding: 10px 18px;
+    font-size: .85rem;
+  }
+
+  .hamburguesa {
+    display: block;
+    order: 3;
+  }
+
+  .menu {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    order: 4;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(212, 175, 55, 0.25);
+  }
+
+  .menu.abierto {
+    display: flex;
+  }
+
+  .menu a {
+    flex-direction: row;
+    width: 100%;
+    height: auto;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 16px;
+    font-size: .9rem;
+  }
+
+  .menu a img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .banner h1 {
+    font-size: 1.85rem;
+    padding: 12px 10px;
+  }
+
+  .contenido {
+    padding: 32px 18px;
+    gap: 32px;
+    border-left-width: 4px;
+    border-right-width: 4px;
+  }
+
+  .contacto-imagen {
+    display: none;
+  }
+
+  .formulario {
+    padding: 32px 20px 26px;
+    border-radius: 18px;
+  }
+
+  .mapa iframe {
+    height: 250px;
+  }
+
+  .info h2 {
+    font-size: 1.2rem;
+  }
+
+  .lista li {
+    font-size: .86rem;
+  }
+
+  .redes {
+    justify-content: center;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 26px;
+    padding: 30px 20px 22px;
+  }
+
+  .f-marca {
+    align-items: center;
+  }
+
+  .footer a.libro,
+  .footer button.libro {
+    margin: 10px auto 0;
+  }
+
+  .libro img {
+    margin: 0 auto;
+  }
+
+  .footer-base {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+    padding: 14px 18px 0;
+  }
+
+  .footer-base .copy {
+    text-align: center;
+  }
+
+  .pagos {
+    justify-content: center;
+  }
+}
+
+/* 5. CELULARES PEQUEÑOS (hasta 480px) */
+@media (max-width: 480px) {
+  .header {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .logo img {
+    height: 54px;
+  }
+
+  .btn-reservar {
+    padding: 9px 14px;
+    font-size: .78rem;
+    gap: 6px;
+  }
+
+  .hoja {
+    width: 16px;
+    height: 16px;
+  }
+
+  .banner h1 {
+    font-size: 1.55rem;
+    letter-spacing: 0.5px;
+  }
+
+  .contenido {
+    padding: 24px 14px;
+    gap: 26px;
+  }
+
+  .formulario {
+    padding: 28px 16px 22px;
+  }
+
+  .btn-continuar {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .mapa iframe {
+    height: 220px;
+  }
+
+  .f-marca img {
+    width: 190px;
+  }
+
+  .pagos {
+    gap: 6px;
+  }
+
+  .pagos span {
+    height: 28px;
+    padding: 0 9px;
+    font-size: .7rem;
+  }
+
+  .btn-subir {
+    right: 14px;
+    bottom: 16px;
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+}

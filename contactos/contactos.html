@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contactos | Nativa Perú Eco Tours</title>
+  <link rel="icon" type="image/png" href="logo_head.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="contactos.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="../inicio.html" class="logo" aria-label="Nativa Perú Eco Tours">
+      <img src="img/logo-blanco.png" alt="Nativa Perú Eco Tours">
+    </a>
+
+    <button class="hamburguesa" id="btnMenu" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="menu" id="menu">
+      <a href="../inicio.html"><img src="../destinos/inicio_blanco.png" alt=""><span>Inicio</span></a>
+      <a href="../inicio.html#destinos"><img src="../destinos/destinos_blanco.png" alt=""><span>Destinos</span></a>
+      <a href="../nosotros/nosotros.html"><img src="../destinos/nosotros_blanco.png" alt=""><span>Nosotros</span></a>
+      <a href="contactos.html" class="activo"><img src="../destinos/contactos_blanco.png" alt=""><span>Contactos</span></a>
+    </nav>
+
+    <a href="#formContacto" class="btn-reservar">
+      <svg class="hoja" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C9 4 4 9 4 15c0 1.5.4 2.8 1 4l-2 2 1.4 1.4 2-2c1.2.6 2.5 1.1 4 1.1 6 0 11-5 11-16z"/></svg>
+      Reservar Tour →
+    </a>
+  </header>
+
+  <!-- TÍTULO -->
+  <section class="banner">
+    <div class="ornamento"></div>
+    <h1>contáctanos</h1>
+    <div class="ornamento"></div>
+  </section>
+
+  <!-- CONTENIDO -->
+  <main class="contenido">
+
+    <div class="contacto-superior">
+      <!-- IMAGEN RECORTADA -->
+      <div class="contacto-imagen">
+        <img src="img/contacto-imagen.jpg" alt="Collage turístico Perú - Nativa Perú Eco Tours">
+      </div>
+
+      <!-- FORMULARIO AMPLIADO CON DECORACIÓN INCAICA Y TEXTOS -->
+      <form class="formulario" id="formContacto" novalidate>
+
+        <!-- Decoración andina minimalista en negro semitransparente -->
+        <div class="decoracion-andina" aria-hidden="true">
+          <!-- Greca escalonada incaica superior -->
+          <svg class="greca-inca greca-top" viewBox="0 0 600 24" preserveAspectRatio="none" fill="currentColor">
+            <pattern id="patron-inca" x="0" y="0" width="48" height="24" patternUnits="userSpaceOnUse">
+              <path d="M0,4 H12 V10 H18 V16 H30 V10 H36 V4 H48 V8 H40 V14 H34 V20 H14 V14 H8 V8 H0 Z"/>
+            </pattern>
+            <rect width="600" height="24" fill="url(#patron-inca)"/>
+          </svg>
+
+          <!-- Cóndor minimalista volando en diagonal (esquina superior derecha) -->
+          <svg class="icono-andino condor-top-right" viewBox="0 0 260 220" fill="currentColor">
+            <g transform="rotate(-32 130 110)">
+              <path d="M158,105 C166,102 174,100 180,99 C184,99 187,101 190,103 C195,105 198,108 197,111 C195,110 192,109 189,110 C186,113 181,115 174,116 C168,116 162,116 158,115 C160,112 160,108 158,105 Z"/>
+              <path d="
+                M153,104
+                C144,86 132,58 115,30
+                L102,12 L106,28
+                L85,18 L95,38
+                L72,30 L88,49
+                L64,45 L84,60
+                L62,61
+                C76,72 90,85 102,98
+                L76,101 L40,92
+                C34,104 34,116 42,127
+                L76,119 L104,122
+                C93,135 80,148 68,162
+                L88,160 L72,177
+                L94,171 L82,191
+                L102,181 L96,202
+                L112,190 L114,207
+                C130,182 143,148 153,116
+                C151,112 151,108 153,104 Z
+              "/>
+            </g>
+          </svg>
+
+          <!-- Llama minimalista y sofisticada (esquina inferior izquierda) -->
+          <svg class="icono-andino llama-bottom-left" viewBox="0 0 220 240" fill="currentColor">
+            <path fill-rule="evenodd" d="
+              M136,42
+              C133,31 131,22 134,15
+              C139,20 142,28 144,36
+              C146,27 148,18 152,13
+              C155,21 155,31 153,39
+              C160,41 166,44 172,47
+              C178,49 183,51 184,55
+              C184,59 179,61 172,62
+              C165,63 160,64 157,69
+              C154,84 154,104 157,124
+              C160,136 158,148 150,158
+              L151,192 L152,224 L143,224 L140,190 L137,162
+              L132,192 L129,224 L121,224 L123,190 L125,160
+              C108,161 91,161 76,160
+              L79,190 L83,224 L74,224 L69,190 L66,164
+              L55,188 L57,224 L48,224 L44,186
+              C45,169 47,151 46,136
+              C37,140 29,138 28,129
+              C28,120 36,115 47,117
+              C68,122 100,122 128,112
+              C132,92 134,66 136,42 Z
+              M96,127 L111,139 L96,151 L81,139 Z
+              M96,134 L102,139 L96,144 L90,139 Z
+            "/>
+          </svg>
+
+          <!-- Greca escalonada incaica inferior -->
+          <svg class="greca-inca greca-bottom" viewBox="0 0 600 24" preserveAspectRatio="none" fill="currentColor">
+            <rect width="600" height="24" fill="url(#patron-inca)"/>
+          </svg>
+        </div>
+
+        <!-- Pregunta y frase trasladadas dentro del formulario -->
+        <div class="formulario-cabecera">
+          <h2 class="form-pregunta">¿Aún tienes dudas?</h2>
+          <p class="form-frase">Deja tu mensaje y nos comunicaremos contigo</p>
+          <div class="form-separador" aria-hidden="true">
+            <span></span><i>◆</i><span></span>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="nombre" class="sr-only">Nombres y Apellidos</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Nombres y Apellidos"
+            minlength="5"
+            maxlength="80"
+            autocomplete="name"
+            required
+          >
+          <small class="error" id="errNombre" aria-live="polite"></small>
+        </div>
+        <div class="campo">
+          <label for="email" class="sr-only">Email</label>
+          <input type="email" id="email" placeholder="Email" autocomplete="email">
+          <small class="error" id="errEmail"></small>
+        </div>
+        <div class="campo">
+          <label for="mensaje" class="sr-only">Mensaje</label>
+          <textarea id="mensaje" rows="4" placeholder="Mensaje"></textarea>
+          <small class="error" id="errMensaje"></small>
+        </div>
+        <div class="campo">
+          <label for="destinos" class="sr-only">Destinos de interés</label>
+          <textarea id="destinos" rows="3" placeholder="Destinos de interés"></textarea>
+        </div>
+        <button type="submit" class="btn-continuar">continuar</button>
+        <p class="exito" id="exito" role="status"></p>
+      </form>
+    </div>
+
+    <section class="otros">
+      <div class="mapa">
+        <iframe title="Mapa: Calle Triunfo 393, Lima" loading="lazy"
+          src="https://www.google.com/maps?q=-12.0464,-77.0300&z=17&output=embed"></iframe>
+      </div>
+
+      <div class="info">
+        <h2>otros contactos:</h2>
+        <ul class="lista">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Calle Triunfo 393, Lima, Perú (Cerca a la plaza de Armas)</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+            <span>+51 987 654 321</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <span>rerservaya@nativaperú.pe</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            <span>Lun - Sáb:<br>9:00 AM - 6:00 PM</span>
+          </li>
+        </ul>
+
+        <div class="redes" aria-label="Redes sociales">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.5 7.2a2.5 2.5 0 00-1.8-1.8C18.1 5 12 5 12 5s-6.1 0-7.7.4A2.5 2.5 0 002.5 7.2C2 8.8 2 12 2 12s0 3.2.5 4.8a2.5 2.5 0 001.8 1.8C5.9 19 12 19 12 19s6.1 0 7.7-.4a2.5 2.5 0 001.8-1.8c.5-1.6.5-4.8.5-4.8s0-3.2-.5-4.8zM10 15V9l5.2 3L10 15z"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16 3h-3v12.5a2.5 2.5 0 11-2.5-2.5c.3 0 .7.1 1 .2V10a5.5 5.5 0 105.5 5.5V9a6.5 6.5 0 003.5 1V7a3.5 3.5 0 01-3.5-3.5V3z"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="ornamento"></div>
+    <div class="footer-grid">
+      <div class="f-marca">
+        <img src="img/logo-blanco.png" alt="Nativa Perú Eco Tours">
+        <div class="redes redes-footer" aria-label="Redes sociales">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.5 7.2a2.5 2.5 0 00-1.8-1.8C18.1 5 12 5 12 5s-6.1 0-7.7.4A2.5 2.5 0 002.5 7.2C2 8.8 2 12 2 12s0 3.2.5 4.8a2.5 2.5 0 001.8 1.8C5.9 19 12 19 12 19s6.1 0 7.7-.4a2.5 2.5 0 001.8-1.8c.5-1.6.5-4.8.5-4.8s0-3.2-.5-4.8zM10 15V9l5.2 3L10 15z"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16 3h-3v12.5a2.5 2.5 0 11-2.5-2.5c.3 0 .7.1 1 .2V10a5.5 5.5 0 105.5 5.5V9a6.5 6.5 0 003.5 1V7a3.5 3.5 0 01-3.5-3.5V3z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h3>Explora</h3>
+        <a href="../inicio.html">Inicio</a>
+        <a href="../destinos/destinos.html">Destinos</a>
+        <a href="../nosotros/nosotros.html">Nosotros</a>
+        <a href="contactos.html">Contactos</a>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <p>Calle Triunfo 393, Lima, Perú (Cerca a la plaza de Armas)</p>
+        <p>+51 987 654 321</p>
+        <p>rerservaya@nativaperú.pe</p>
+        <p>Lun - Sáb: 9:00 AM - 6:00 PM</p>
+      </div>
+      <div>
+        <h3>Legales y Confianza</h3>
+        <button type="button" class="footer-link-btn" data-bs-toggle="dialog" data-bs-target="#dialogTerminos">Términos y condiciones</button>
+        <a href="#">Políticas de Privacidad</a>
+        <a href="#">Política de Cancelación</a>
+        <button type="button" class="libro" data-bs-toggle="dialog" data-bs-target="#dialogReclamaciones" aria-label="Libro de reclamaciones">
+          <img src="img/libro-reclamaciones.png" alt="Libro de reclamaciones">
+        </button>
+        <!-- ===== DIALOG ALERTA: RECLAMO REGISTRADO ===== -->
+  <dialog class="dialog" id="dialogReclamoEnviado" aria-labelledby="dialogReclamoEnviadoLabel" style="margin-top: 2rem; margin-bottom: auto; max-width: 460px;">
+    <div class="dialog-header">
+      <h2 class="dialog-title h5 mb-0" id="dialogReclamoEnviadoLabel">Tu reclamo ha sido registrado</h2>
+    </div>
+    <div class="dialog-body">
+      <p class="mb-3">
+        Lamentamos profundamente lo sucedido. En <strong>Nativa Perú Eco Tours</strong> nos preocupamos por el bienestar y la comodidad de cada uno de nuestros clientes; por ello, nuestro equipo evaluará su caso y se pondrá en contacto con usted a la brevedad posible para brindarle una pronta solución.
+      </p>
+      <p class="mb-0">
+        Atentamente,<br>
+        <strong>— Nativa Perú Eco Tours</strong>
+      </p>
+    </div>
+    <div class="dialog-footer justify-content-end">
+      <button type="button" class="btn-solid theme-secondary" id="btnAceptarReclamo" data-bs-dismiss="dialog">Aceptar</button>
+    </div>
+  </dialog>
+      </div>
+    </div>
+    <div class="footer-base">
+      <p class="copy">© 2026 Nativa Perú Eco Tours. Todos los derechos reservados. RUC 2014247998.</p>
+      <div class="pagos" aria-label="Métodos de pago">
+        <span class="pago-visa">VISA</span>
+        <span class="pago-mc" aria-label="Mastercard"><i></i><i></i>Mastercard</span>
+        <span class="pago-yape">Yape</span>
+        <span class="pago-plin">Plin</span>
+        <span class="pago-bcp">BCP</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BOOTSTRAP 6.0 FULLSCREEN DIALOG: TÉRMINOS Y CONDICIONES ===== -->
+  <dialog class="dialog dialog-fullscreen" id="dialogTerminos" aria-labelledby="dialogTerminosLabel">
+    <div class="dialog-header">
+      <h1 class="dialog-title" id="dialogTerminosLabel">Términos y condiciones</h1>
+      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body">
+      <p class="mb-3"><strong>Última actualización:</strong> Noviembre de 2026</p>
+
+      <p class="mb-3">
+        <strong>1. Identificación y Aceptación</strong><br>
+        El presente sitio web es operado por <strong>Nativa Perú Eco Tours</strong> (RUC 2014247998), con domicilio en Calle Triunfo 393, Lima, Perú. Al navegar en esta plataforma, enviar consultas o reservar cualquiera de nuestros paquetes turísticos, el usuario declara haber leído, comprendido y aceptado estos Términos y Condiciones.
+      </p>
+
+      <p class="mb-3">
+        <strong>2. Reservas y Medios de Pago</strong><br>
+        Todas las reservas están sujetas a disponibilidad de cupos, transporte y boletos de ingreso a atractivos turísticos o áreas naturales protegidas. Para confirmar una reserva se solicita un abono inicial del 50 % del valor del paquete, debiendo cancelarse el saldo restante antes del inicio del servicio. Aceptamos pagos mediante tarjetas Visa y Mastercard, transferencias bancarias BCP y billeteras digitales Yape y Plin.
+      </p>
+
+      <p class="mb-3">
+        <strong>3. Compromiso de Ecoturismo y Sostenibilidad</strong><br>
+        Nuestros programas promueven el turismo responsable y de bajo impacto ambiental. Durante los recorridos, el pasajero se compromete a respetar la flora, la fauna, el patrimonio arqueológico y las costumbres de las comunidades anfitrionas, quedando prohibido arrojar residuos, extraer especies naturales o alterar los ecosistemas visitados.
+      </p>
+
+      <p class="mb-3">
+        <strong>4. Documentación y Condiciones Físicas del Viajero</strong><br>
+        Es responsabilidad exclusiva del pasajero portar su documento de identidad (DNI, Carné de Extranjería o Pasaporte vigente) durante todo el itinerario. Asimismo, para excursiones de caminata o alta montaña, el usuario declara contar con condiciones de salud aptas y seguir las recomendaciones de aclimatación brindadas por nuestros guías.
+      </p>
+
+      <p class="mb-3">
+        <strong>5. Cambios, Cancelaciones y Reembolsos</strong><br>
+        Las solicitudes de reprogramación o cancelación deberán enviarse por escrito a nuestros canales oficiales con al menos siete (7) días calendario de anticipación a la fecha del tour. Las devoluciones estarán sujetas a gastos administrativos y a las políticas no reembolsables de terceros (boletos ferroviarios, ingresos estatales o alojamientos). En caso de inasistencia (<em>no-show</em>) o abandono voluntario del recorrido, no corresponderá reembolso alguno.
+      </p>
+
+      <p class="mb-3">
+        <strong>6. Fuerza Mayor y Condiciones Climáticas</strong><br>
+        Debido a la diversidad geográfica y climática del Perú, Nativa Perú Eco Tours se reserva el derecho de modificar horarios, rutas o actividades por razones de fuerza mayor, fenómenos naturales, disposiciones gubernamentales o bloqueos de vías, velando en todo momento por la seguridad integral de los viajeros.
+      </p>
+
+      <p class="mb-3">
+        <strong>7. Protección de Datos Personales y Propiedad Intelectual</strong><br>
+        Los datos personales proporcionados a través de nuestros formularios serán tratados de manera confidencial y utilizados únicamente para la gestión de reservas y atención al cliente, conforme a la Ley N.° 29733 (Ley de Protección de Datos Personales del Perú). Todos los textos, logotipos, diseños y material gráfico de este sitio son propiedad de Nativa Perú Eco Tours.
+      </p>
+
+      <p class="mb-0">
+        <strong>8. Libro de Reclamaciones</strong><br>
+        De acuerdo con la normativa vigente de protección al consumidor en el Perú, ponemos a disposición de nuestros usuarios nuestro Libro de Reclamaciones virtual en la sección inferior de este sitio web para registrar cualquier queja o reclamo relacionado con nuestros servicios.
+      </p>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Cerrar</button>
+    </div>
+  </dialog>
+
+  <!-- ===== BOOTSTRAP 6.0 DIALOG: LIBRO DE RECLAMACIONES ===== -->
+  <dialog class="dialog" id="dialogReclamaciones" aria-labelledby="dialogReclamacionesLabel">
+    <div class="dialog-header">
+      <h1 class="dialog-title" id="dialogReclamacionesLabel">Libro de Reclamaciones</h1>
+      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body">
+      <form id="formReclamaciones">
+        <div class="mb-3">
+          <label for="recNombre" class="form-label">Nombres y apellidos</label>
+          <input type="text" class="form-control" id="recNombre" name="recNombre" required>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-sm-5">
+            <label for="recTipoDoc" class="form-label">Tipo de documento</label>
+            <select class="form-select" id="recTipoDoc" name="recTipoDoc" required>
+              <option value="DNI" selected>DNI</option>
+              <option value="CE">Carné de Extranjería</option>
+              <option value="Pasaporte">Pasaporte</option>
+            </select>
+          </div>
+          <div class="col-sm-7">
+            <label for="recNumDoc" class="form-label">Número de documento</label>
+            <input type="text" class="form-control" id="recNumDoc" name="recNumDoc" required>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-sm-6">
+            <label for="recEmail" class="form-label">Correo electrónico</label>
+            <input type="email" class="form-control" id="recEmail" name="recEmail" required>
+          </div>
+          <div class="col-sm-6">
+            <label for="recTelefono" class="form-label">Teléfono / Celular</label>
+            <input type="tel" class="form-control" id="recTelefono" name="recTelefono" required>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-sm-6">
+            <label for="recTipo" class="form-label">Tipo de registro</label>
+            <select class="form-select" id="recTipo" name="recTipo" required>
+              <option value="" selected disabled>Selecciona una opción</option>
+              <option value="Reclamo">Reclamo (sobre el tour o servicio)</option>
+              <option value="Queja">Queja (sobre la atención recibida)</option>
+            </select>
+          </div>
+          <div class="col-sm-6">
+            <label for="recServicio" class="form-label">Tour o servicio (opcional)</label>
+            <input type="text" class="form-control" id="recServicio" name="recServicio">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="recDetalle" class="form-label">Detalle del problema</label>
+          <textarea class="form-control" id="recDetalle" name="recDetalle" rows="3" required></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="recPedido" class="form-label">Pedido o solución esperada</label>
+          <textarea class="form-control" id="recPedido" name="recPedido" rows="2" required></textarea>
+        </div>
+
+        <div class="mb-3 form-field">
+          <input type="checkbox" id="recConformidad" class="check" required>
+          <label for="recConformidad">Declaro que los datos consignados son verídicos.</label>
+        </div>
+
+        <div id="recAlerta" class="alert alert-success d-none mb-0" role="alert"></div>
+      </form>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Cerrar</button>
+      <button type="submit" form="formReclamaciones" class="btn-solid theme-success" id="btnEnviarReclamo">Enviar reclamo</button>
+    </div>
+  </dialog>
+
+  <!-- Tu archivo JS -->
+  <script src="contactos.js"></script>
+</body>
+</html>

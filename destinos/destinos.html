@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecoturismo Perú - Áreas Naturales Protegidas</title>
+  <link rel="icon" type="image/png" href="logo_head.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS para estilos modernos -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!--Bootstrap 6.0-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+
+  <style>
+    /* Marquesina de extremo a extremo */
+    .marquee-franja {
+      width: 100%;
+      overflow: hidden;
+      padding: 6px 0;
+    }
+
+    .marquee-texto {
+      display: inline-block;
+      white-space: nowrap;
+      will-change: transform;
+      animation: iniciarDesdeElPrincipio 16s linear 1 forwards;
+    }
+
+    .marquee-texto.bucle-continuo {
+      animation: recorrerDeExtremoAExtremo 22s linear infinite;
+    }
+
+    .marquee-franja:hover .marquee-texto {
+      animation-play-state: paused;
+    }
+
+    @keyframes iniciarDesdeElPrincipio {
+      0% { transform: translateX(2vw); }
+      100% { transform: translateX(100vw); }
+    }
+
+    @keyframes recorrerDeExtremoAExtremo {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100vw); }
+    }
+
+    /* ==========================================================================
+        HORIZONTAL CARD SLIDER (PEEK, EDGE FADE Y OCULTACIÓN DE SCROLL NATIVO)
+       ========================================================================== */
+    .carousel-track {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      padding: 14px 6px 22px 6px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel-track.is-dragging {
+      cursor: grabbing;
+    }
+
+    /* 3 tarjetas completas + 4ta asomando parcialmente en escritorio */
+    .slider-card {
+      flex: 0 0 85%;
+    }
+
+    @media (min-width: 768px) {
+      .slider-card {
+        flex: 0 0 calc((100% - 48px) / 2.25);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .slider-card {
+        flex: 0 0 calc((100% - 72px) / 3.35);
+      }
+    }
+
+    /* Difuminado suave en los bordes izquierdo y derecho */
+    .carousel-edge-fade {
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 94%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 94%, transparent 100%);
+      transition: mask-image 0.25s ease;
+    }
+
+    .carousel-edge-fade.fade-both {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3.5%, #000 94%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 3.5%, #000 94%, transparent 100%);
+    }
+
+    .carousel-edge-fade.fade-left-only {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3.5%, #000 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 3.5%, #000 100%);
+    }
+
+    .carousel-edge-fade.fade-none {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF7F2] text-slate-800 font-sans min-h-screen flex flex-col bg-top bg-repeat-y" style="background-image: url('fondo.jpg'); background-size: 100% auto;">
+  <!-- ENCABEZADO / HERO -->
+  <header class="bg-emerald-900 text-white relative bg-cover bg-center pb-12 overflow-hidden" style="background-image: linear-gradient(rgba(6, 78, 59, 0.88), rgba(6, 78, 59, 0.88)), url('https://images.unsplash.com/photo-1526392060635-9d6019884377?q=80&w=1200');">
+    
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="max-w-[1440px] w-full mx-auto pt-6 pb-4 px-4 md:px-8 mb-4 md:mb-5 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-6 relative">
+      
+      <!-- 1. Logo -->
+      <div class="flex justify-center items-center">
+        <a href="../inicio.html" class="flex items-center justify-center">
+          <img src="logoblanco2.png" alt="Nativa Perú Eco Tours" class="h-20 md:h-[88px] w-auto object-contain">
+        </a>
+      </div>
+
+      <!-- 2. Íconos blancos centrados -->
+      <ul class="flex items-center justify-center gap-5 sm:gap-7 lg:gap-10 text-sm md:text-base font-bold">
+        <li>
+          <a href="../inicio.html" class="flex flex-col items-center gap-2 text-emerald-100 hover:text-white transition group">
+            <img src="inicio_blanco.png" alt="Inicio" class="w-14 h-14 md:w-16 md:h-16 object-contain group-hover:scale-105 transition-transform">
+            <span class="tracking-wide">Inicio</span>
+          </a>
+        </li>
+
+        <li aria-hidden="true" class="w-[2px] h-16 rounded-full bg-gradient-to-b from-emerald-300/15 via-amber-300/90 to-emerald-300/15 shadow-[0_0_8px_rgba(252,211,77,0.35)]"></li>
+
+        <li>
+          <a href="destinos.html" class="flex flex-col items-center gap-2 text-white transition group">
+            <img src="destinos_blanco.png" alt="Destinos" class="w-14 h-14 md:w-16 md:h-16 object-contain group-hover:scale-105 transition-transform">
+            <span class="underline underline-offset-4 decoration-amber-300 decoration-2 tracking-wide">Destinos</span>
+          </a>
+        </li>
+
+        <li aria-hidden="true" class="w-[2px] h-16 rounded-full bg-gradient-to-b from-emerald-300/15 via-amber-300/90 to-emerald-300/15 shadow-[0_0_8px_rgba(252,211,77,0.35)]"></li>
+
+        <li>
+          <a href="../nosotros/nosotros.html" class="flex flex-col items-center gap-2 text-emerald-100 hover:text-white transition group">
+            <img src="nosotros_blanco.png" alt="Nosotros" class="w-14 h-14 md:w-16 md:h-16 object-contain group-hover:scale-105 transition-transform">
+            <span class="tracking-wide">Nosotros</span>
+          </a>
+        </li>
+
+        <li aria-hidden="true" class="w-[2px] h-16 rounded-full bg-gradient-to-b from-emerald-300/15 via-amber-300/90 to-emerald-300/15 shadow-[0_0_8px_rgba(252,211,77,0.35)]"></li>
+
+        <li>
+          <a href="../contactos/contactos.html" class="flex flex-col items-center gap-2 text-emerald-100 hover:text-white transition group">
+            <img src="contactos_blanco.png" alt="Contactos" class="w-14 h-14 md:w-16 md:h-16 object-contain group-hover:scale-105 transition-transform">
+            <span class="tracking-wide">Contactos</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- 3. Columna derecha equilibradora -->
+      <div class="hidden md:block"></div>
+
+      <!-- Línea horizontal inferior decorativa -->
+      <div aria-hidden="true" class="col-span-full h-[1.5px] w-full bg-gradient-to-r from-transparent via-amber-300/65 to-transparent mt-1"></div>
+
+    </nav>
+
+    <!-- Contenido del Banner -->
+    <div class="max-w-6xl mx-auto px-4 md:px-8 text-center space-y-3 md:space-y-4">
+      <span class="inline-block bg-emerald-700/85 text-emerald-100 text-sm md:text-base font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-sm">
+        Portal Oficial de Ecoturismo
+      </span>
+      <h1 class="text-5xl md:text-6xl lg:text-[64px] font-extrabold tracking-tight leading-tight">
+        Ecoturismo en el Perú
+      </h1>
+      <p class="text-emerald-100 max-w-3xl mx-auto text-base md:text-lg lg:text-xl font-medium leading-relaxed">
+        Explora las Áreas Naturales Protegidas por el SERNANP. Biodiversidad, conservación y turismo responsable.
+      </p>
+    </div>
+
+    <!-- FRANJA DESLIZANTE DE EXTREMO A EXTREMO -->
+    <div class="marquee-franja mt-4">
+      <span id="marqueeFrase"
+            class="marquee-texto text-xl sm:text-2xl md:text-[26px] font-black tracking-wide text-amber-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)]"
+            style="font-family: 'Cinzel', serif;">
+        ¡Explora nuestra gran variedad de destinos naturales que te encantarán, solo en Nativa Perú!
+      </span>
+    </div>
+  </header>
+
+  <!-- SECCIÓN PRINCIPAL DE CONTENIDO -->
+  <main class="max-w-7xl mx-auto px-4 md:px-8 py-8 flex-grow w-full">
+
+    <!-- PANEL DE BÚSQUEDA, FILTROS Y SELECTOR DE VISTA -->
+    <section class="bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-200 mb-6">
+      <div id="filterControlsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_auto] gap-4 items-center">
+        
+        <!-- Búsqueda por texto -->
+        <div class="relative">
+          <input type="text" id="searchInput" placeholder="Buscar destino, departamento o fauna..." 
+                class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-3.5 text-slate-400"></i>
+        </div>
+
+        <!-- Filtro por Región Natural -->
+        <div>
+          <select id="regionFilter" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm text-slate-700">
+            <option value="todos">Todas las regiones (Costa, Sierra, Selva)</option>
+            <option value="Costa">Costa</option>
+            <option value="Sierra">Sierra</option>
+            <option value="Selva">Selva</option>
+          </select>
+        </div>
+
+        <!-- Filtro por Categoría SERNANP -->
+        <div>
+          <select id="categoryFilter" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none text-sm text-slate-700">
+            <option value="todas">Todas las categorías</option>
+            <option value="Parque Nacional">Parque Nacional</option>
+            <option value="Reserva Nacional">Reserva Nacional</option>
+            <option value="Santuario Histórico">Santuario Histórico</option>
+            <option value="Santuario Nacional">Santuario Nacional</option>
+            <option value="Destinos de Ecoturismo">Destinos de Ecoturismo</option>
+          </select>
+        </div>
+
+        <!-- Selector de modo de visualización (Carrusel / Cuadrícula) -->
+        <div id="viewSwitcherGroup" class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 justify-self-start lg:justify-self-end" role="group" aria-label="Modo de visualización">
+          <button type="button" id="btnViewCarousel"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all duration-200 bg-[#1B4D24] text-white shadow-sm cursor-pointer">
+            <i data-lucide="gallery-horizontal" class="w-4 h-4 text-[#F5D77F]"></i>
+            <span>Carrusel</span>
+          </button>
+          <button type="button" id="btnViewGrid"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all duration-200 text-slate-600 hover:text-slate-900 cursor-pointer">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            <span>Cuadrícula</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTENEDOR DE DESTINOS -->
+    <section>
+      <!-- MODO 1: HORIZONTAL CARD SLIDER CON EDGE FADE Y BARRA DE PROGRESO -->
+      <div id="carouselSection" class="space-y-2">
+        <div class="flex items-center justify-between px-1 text-xs text-slate-500">
+          <span class="inline-flex items-center gap-1.5 font-medium">
+            <i data-lucide="mouse" class="w-3.5 h-3.5 text-[#1B4D24]"></i>
+            Usa la rueda del ratón o mantén clic y arrastra para explorar
+          </span>
+          <span id="carouselCounter" class="font-bold text-[#1B4D24]">12 destinos disponibles</span>
+        </div>
+
+        <!-- Contenedor con difuminado suave en los bordes (edge fade) -->
+        <div id="carouselWrapper" class="carousel-edge-fade relative">
+          <div id="destinationsCarousel" class="carousel-track">
+            <!-- Las tarjetas del carrusel se generan dinámicamente desde ecoturismo.js -->
+          </div>
+        </div>
+
+        <!-- Barra de progreso inferior mínima -->
+        <div class="pt-1 pb-2 flex flex-col items-center">
+          <div class="w-full max-w-md h-1.5 bg-[#E5DFD3] rounded-full overflow-hidden shadow-inner">
+            <div id="carouselProgressBar"
+                 class="h-full w-1/4 bg-gradient-to-r from-[#1B4D24] via-[#2E7D32] to-[#C49A2B] rounded-full transition-[width] duration-150 ease-out">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODO 2: GRILLA TRADICIONAL DE DESTINOS -->
+      <div id="destinationsGrid" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+        <!-- Las tarjetas en cuadrícula se generan dinámicamente desde ecoturismo.js -->
+      </div>
+
+      <!-- MENSAJE DE SIN RESULTADOS -->
+      <div id="noResults" class="hidden text-center py-12">
+        <i data-lucide="tree-pine" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+        <p class="text-slate-500 font-medium">No se encontraron destinos con los filtros seleccionados.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE DETALLES DEL DESTINO -->
+  <div id="modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      
+      <!-- Botón Cerrar -->
+      <button type="button" onclick="closeModal()" class="absolute top-4 right-4 bg-white/85 hover:bg-white text-slate-700 p-2 rounded-full shadow-md transition z-20 cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Encabezado con imagen y Carrusel -->
+      <div class="relative h-72 w-full overflow-hidden select-none">
+        <img id="modalImg" src="" alt="" class="w-full h-full object-cover transition-opacity duration-300">
+        
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/15 pointer-events-none"></div>
+
+        <!-- Flecha Izquierda -->
+        <button type="button" onclick="prevModalImage(event)" aria-label="Imagen anterior"
+                class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/45 hover:bg-[#1B4D24] text-white border border-white/40 hover:border-[#C49A2B] backdrop-blur-sm flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-200 cursor-pointer">
+          <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Flecha Derecha -->
+        <button type="button" onclick="nextModalImage(event)" aria-label="Siguiente imagen"
+                class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/45 hover:bg-[#1B4D24] text-white border border-white/40 hover:border-[#C49A2B] backdrop-blur-sm flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-200 cursor-pointer">
+          <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Etiqueta, Título y Ubicación -->
+        <div class="absolute bottom-10 left-6 right-6 text-white pointer-events-none">
+          <span id="modalCategory" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-600 uppercase tracking-wide"></span>
+          <h2 id="modalTitle" class="text-2xl font-bold mt-1"></h2>
+          <p id="modalLocation" class="text-sm text-slate-200 flex items-center gap-1 mt-0.5">
+            <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i> <span></span>
+          </p>
+        </div>
+
+        <!-- 3 Circulitos indicadores debajo de la imagen -->
+        <div id="modalDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-full"></div>
+      </div>
+
+      <!-- Cuerpo del Modal -->
+      <div class="p-6 space-y-6">
+        <div>
+          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Descripción</h3>
+          <p id="modalDescription" class="text-slate-600 text-sm leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+            <h4 class="text-xs font-bold text-emerald-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <i data-lucide="leaf" class="w-4 h-4 text-emerald-600"></i> Biodiversidad Destacada
+            </h4>
+            <p id="modalBiodiversity" class="text-xs text-slate-600 leading-relaxed"></p>
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+            <h4 class="text-xs font-bold text-emerald-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <i data-lucide="calendar" class="w-4 h-4 text-emerald-600"></i> Mejor Época de Visita
+            </h4>
+            <p id="modalSeason" class="text-xs text-slate-600 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Reglas de Sostenibilidad + Precio y Botón Reservar Tour -->
+        <div class="bg-emerald-50 border border-emerald-100 p-4 rounded-xl">
+          <h4 class="text-xs font-bold text-emerald-900 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i> Reglas de Sostenibilidad (SERNANP)
+          </h4>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mt-2">
+            <ul class="text-xs text-emerald-800 list-disc list-inside space-y-1">
+              <li>Ingresar únicamente con guías oficiales acreditados.</li>
+              <li>No dejar residuos ni llevar plástico de un solo uso.</li>
+              <li>Respetar la fauna silvestre y mantener distancia de seguridad.</li>
+            </ul>
+
+            <div class="shrink-0 flex flex-col items-start sm:items-end gap-2">
+              <div class="text-left sm:text-right leading-none">
+                <span class="block text-[10px] font-bold uppercase tracking-widest text-emerald-800/75 mb-0.5">Boleto</span>
+                <span id="modalPrice" class="text-2xl sm:text-[26px] font-black text-[#C49A2B] tracking-tight drop-shadow-[0_1px_1px_rgba(0,0,0,0.12)]" style="font-family: 'Cinzel', serif;">
+                  S/ 0
+                </span>
+              </div>
+
+              <button type="button" id="btnReservarTour"
+                      class="inline-flex items-center gap-2 rounded-full bg-[#1C5025] border-2 border-[#2E7D32] px-5 py-2.5 text-sm font-extrabold text-white shadow-[0_6px_16px_rgba(28,80,37,0.32)] transition-all duration-300 ease-out hover:bg-[#D4AF37] hover:border-[#F5D77F] hover:text-black hover:scale-105 hover:shadow-[0_10px_22px_rgba(212,175,55,0.45)] focus:bg-[#D4AF37] focus:border-[#F5D77F] focus:text-black focus:outline-none active:scale-95 cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+                </svg>
+                <span>Reservar Tour</span>
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="bookingModal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm hidden items-center justify-center p-4 z-[60]">
+    <div id="bookingContent" class="bg-white rounded-2xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border-2 border-[#C49A2B] relative transition-all duration-300">
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="relative overflow-hidden text-white mt-auto border-t border-[#C49A2B]/40"
+          style="background: linear-gradient(135deg, #062E1B 0%, #0A3F26 52%, #062918 100%);">
+
+    <svg class="pointer-events-none absolute left-0 bottom-0 h-64 w-44 text-[#C49A2B]/35" viewBox="0 0 180 260" fill="none" aria-hidden="true">
+      <path d="M-10 140 C35 110, 55 65, 35 20 C5 55, -15 95, -10 140 Z" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M-10 140 L35 20" stroke="currentColor" stroke-width="1"/>
+      <path d="M-5 175 C55 155, 85 115, 75 65 C30 90, 5 130, -5 175 Z" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M-5 175 L75 65" stroke="currentColor" stroke-width="1"/>
+      <path d="M10 245 C75 215, 105 170, 95 120 C45 145, 20 190, 10 245 Z" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M10 245 L95 120" stroke="currentColor" stroke-width="1"/>
+      <polygon points="48,95 62,109 48,123 34,109" stroke="currentColor" stroke-width="1.4"/>
+      <polygon points="48,101 56,109 48,117 40,109" stroke="currentColor" stroke-width="1"/>
+    </svg>
+
+    <svg class="pointer-events-none absolute right-0 bottom-6 h-44 w-64 text-[#C49A2B]/40" viewBox="0 0 260 170" fill="none" aria-hidden="true">
+      <path d="M95 150 L145 75 L175 110 L215 35 L260 115" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M198 66 L215 55 L230 68" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M70 150 L105 115 L155 115 L175 150" stroke="currentColor" stroke-width="1.3"/>
+      <line x1="82" y1="127" x2="162" y2="127" stroke="currentColor" stroke-width="1.1"/>
+      <line x1="75" y1="138" x2="168" y2="138" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M175 140 L245 140 M185 130 L252 130 M195 120 L258 120" stroke="currentColor" stroke-width="1.1"/>
+    </svg>
+
+    <div class="max-w-6xl mx-auto px-6 pt-12 pb-8 relative z-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.75fr_1.25fr_0.95fr] gap-8 items-start">
+
+        <div class="flex flex-col items-center sm:items-start lg:items-center text-center space-y-4">
+          <a href="../inicio.html" class="inline-block">
+            <img src="logoblanco2.png" alt="Nativa Perú Eco Tours" class="h-24 w-auto object-contain">
+          </a>
+
+          <div class="flex items-center justify-center gap-4 text-white">
+            <a href="#" aria-label="Facebook" class="hover:text-[#C49A2B] transition-colors">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram" class="hover:text-[#C49A2B] transition-colors">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/></svg>
+            </a>
+            <a href="#" aria-label="YouTube" class="hover:text-[#C49A2B] transition-colors">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z"/></svg>
+            </a>
+            <a href="#" aria-label="TikTok" class="hover:text-[#C49A2B] transition-colors">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-base font-bold text-white tracking-wide">Explora</h3>
+          <ul class="space-y-2.5 text-sm text-emerald-100/85">
+            <li><a href="../inicio.html" class="hover:text-[#C49A2B] transition-colors">Inicio</a></li>
+            <li><a href="destinos.html" class="text-white font-semibold hover:text-[#C49A2B] transition-colors">Destinos</a></li>
+            <li><a href="../nosotros/nosotros.html" class="hover:text-[#C49A2B] transition-colors">Nosotros</a></li>
+            <li><a href="../contactos/contactos.html" class="hover:text-[#C49A2B] transition-colors">Contactos</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-base font-bold text-white tracking-wide">Contacto</h3>
+          <ul class="space-y-3 text-sm text-emerald-50/90">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-white shrink-0 mt-1"></i>
+              <span>Calle Triunfo 393, Lima, Perú (Cerca a Plaza de Armas)</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-white shrink-0"></i>
+              <span>+51 987 654 321</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-white shrink-0"></i>
+              <span>reservaya@nativaperú.pe</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="clock" class="w-4 h-4 text-white shrink-0"></i>
+              <span>Lun - Sáb: 9:00 AM 6:00 PM</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-base font-bold text-white tracking-wide">Legales y Confianza</h3>
+          <ul class="space-y-2.5 text-sm text-emerald-100/85">
+            <li><a href="#" class="hover:text-[#C49A2B] transition-colors">Términos y condiciones</a></li>
+            <li><a href="#" class="hover:text-[#C49A2B] transition-colors">Políticas de Privacidad</a></li>
+            <li><a href="#" class="hover:text-[#C49A2B] transition-colors">Política de Cancelación</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-6 pb-5">
+      <svg class="w-full h-5 text-[#C49A2B]/70 mb-2" viewBox="0 0 1200 24" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M0 12 Q 150 2, 300 12 T 600 12 T 900 12 T 1200 12" stroke="currentColor" stroke-width="1.3"/>
+      </svg>
+
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#C49A2B]">
+        <div class="flex items-center gap-3 text-center sm:text-left">
+          <span class="tracking-widest text-[10px] shrink-0">• ◆ •</span>
+          <p class="font-medium">© 2026 Nativa Perú Eco Tours. Todos los derechos reservados. RUC 2014247998.</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center justify-center gap-2" aria-label="Medios de pago">
+            <span class="inline-flex items-center justify-center h-[30px] px-3 rounded-[6px] bg-white text-[#1a1f71] text-xs font-extrabold italic tracking-[0.3px] shadow-[0_2px_6px_rgba(0,0,0,0.3)] select-none">VISA</span>
+            <span class="inline-flex items-center justify-center gap-1.5 h-[30px] px-3 rounded-[6px] bg-[#1c1c1c] text-white border border-white/20 text-xs font-bold tracking-[0.3px] shadow-[0_2px_6px_rgba(0,0,0,0.3)] select-none" aria-label="Mastercard">
+              <span class="inline-flex items-center">
+                <span class="w-3 h-3 rounded-full bg-[#eb001b] inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-[#f79e1b] inline-block -ml-1.5 opacity-90"></span>
+              </span>
+              <span>Mastercard</span>
+            </span>
+            <span class="inline-flex items-center justify-center h-[30px] px-3 rounded-[6px] bg-[#742284] text-white text-xs font-bold tracking-[0.3px] shadow-[0_2px_6px_rgba(0,0,0,0.3)] select-none">Yape</span>
+            <span class="inline-flex items-center justify-center h-[30px] px-3 rounded-[6px] bg-gradient-to-br from-[#00c4b4] to-[#0095d9] text-white text-xs font-bold tracking-[0.3px] shadow-[0_2px_6px_rgba(0,0,0,0.3)] select-none">Plin</span>
+            <span class="inline-flex items-center justify-center h-[30px] px-3 rounded-[6px] bg-[#002a8d] text-white border-b-[3px] border-[#ff7800] text-xs font-bold tracking-[0.3px] shadow-[0_2px_6px_rgba(0,0,0,0.3)] select-none">BCP</span>
+          </div>
+          <span class="hidden sm:inline-block tracking-widest text-[10px] shrink-0">• ◆ •</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Activa el bucle infinito de extremo a extremo tras el primer recorrido -->
+  <script>
+    const marqueeFrase = document.getElementById('marqueeFrase');
+    if (marqueeFrase) {
+      marqueeFrase.addEventListener('animationend', () => {
+        marqueeFrase.classList.add('bucle-continuo');
+      }, { once: true });
+    }
+  </script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+
+  <!-- ENLACE AL ARCHIVO JAVASCRIPT EXTERNO -->
+  <script src="ecoturismo.js"></script>
+</body>
+</html>

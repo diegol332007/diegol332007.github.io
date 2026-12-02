@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nativa Perú Eco Tours - Viajes auténticos y sostenibles</title>
+    <link rel="icon" type="image/png" href="logo_head.png">
+    
+    <!-- Fuentes oficiales de Google Fonts y FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!--Bootstrap 6.0-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+
+    <!-- Hoja de estilos externa -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- MARCO PRINCIPAL DE 1440PX CON PATRONES SVG LATERALES -->
+
+        <!-- 1. HEADER / NAVEGACIÓN PRINCIPAL -->
+        <header class="site-header">
+            <div class="container header-flex">
+                <a href="#inicio" class="header-logo">
+                    <img src="Logo.png" alt="Nativa Perú Eco Tours Logo" onerror="this.src='https://via.placeholder.com/220x60?text=Nativa+Perú+Eco+Tours'">
+                </a>
+
+                <nav class="header-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item active">
+                            <a href="#inicio" class="nav-link">
+                                <img src="inicio.png" alt="Inicio" class="nav-icon">
+                                <span>Inicio</span>
+                            </a>
+                        </li>
+                        <li class="nav-separator"></li>
+                        <li class="nav-item">
+                            <a href="destinos/destinos.html" class="nav-link">
+                                <img src="destinos.png" alt="Destinos" class="nav-icon">
+                                <span>Destinos</span>
+                            </a>
+                        </li>
+                        <li class="nav-separator"></li>
+                        <li class="nav-item">
+                            <a href="nosotros/nosotros.html" class="nav-link">
+                                <img src="nosotros.png" alt="Nosotros" class="nav-icon">
+                                <span>Nosotros</span>
+                            </a>
+                        </li>
+                        <li class="nav-separator"></li>
+                        <li class="nav-item">
+                            <a href="contactos/contactos.html" class="nav-link">
+                                <img src="contactos.png" alt="Contactos" class="nav-icon">
+                                <span>Contactos</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <a href="#contacto" class="btn-header-cta">
+                    <i class="fa-solid fa-leaf"></i> Reservar Tour &rarr;
+                </a>
+            </div>
+        </header>
+
+        <!-- 2. HERO SECTION CON CARRUSEL DE 5 IMÁGENES -->
+        <section id="inicio" class="hero-section">
+            <div class="carousel-track">
+                <div class="slide active">
+                    <img src="machupicchu.jpg" alt="Machu Picchu Eco Tours">
+                </div>
+                <div class="slide">
+                    <img src="oasishuaca.jpg" alt="Oasis de Huacachina">
+                </div>
+                <div class="slide">
+                    <img src="lagunahuamantay.jpg" alt="Laguna Humantay">
+                </div>
+                <div class="slide">
+                    <img src="riotambopata.jpg" alt="Kayak en Tambopata">
+                </div>
+                <div class="slide">
+                    <img src="rioamazonas.jpg" alt="Río Amazonas">
+                </div>
+            </div>
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <span class="hero-badge-top">◆ Descubre el Perú</span>
+                <h1 class="hero-title">Viaja con nosotros y vive experiencias únicas</h1>
+                <p class="hero-description">
+                    Explora la magia de los paisajes del Perú, conoce nuestra cultura y sé parte del cambio hacia un turismo más responsable.
+                </p>
+                <a href="#contacto" class="btn-hero-dynamic" id="heroBtnDynamic">
+                    Comienza Tu Aventura Eco-Turística!
+                </a>
+            </div>
+
+            <!-- Controles de navegación del carrusel -->
+            <button class="carousel-arrow arrow-left" id="prevSlide" aria-label="Imagen Anterior">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button class="carousel-arrow arrow-right" id="nextSlide" aria-label="Siguiente Imagen">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div class="carousel-dots" id="dotsNav"></div>
+        </section>
+
+        <!-- 3. PROPUESTA DE VALOR: TURISMO QUE CUIDA LO QUE AMAS -->
+        <section class="value-section">
+            <div class="container grid-2col">
+                <div class="value-text">
+                    <h2 class="section-title">Turismo que cuida lo que amas</h2>
+                    <p>
+                        <strong>El ecoturismo</strong> es una modalidad de viaje responsable hacia entornos naturales que busca conservar el medio ambiente y mejorar el bienestar de las poblaciones locales. Esta práctica va más allá de la simple contemplación del paisaje, ya que fomenta una educación ambiental profunda y un respeto genuino por la cultura y la biodiversidad. A través de experiencias de bajo impacto, invita al viajero a reducir su huella ecológica y convertirse en un aliado activo de la conservación. En un país megadiverso como el Perú, el ecoturismo cumple un rol fundamental para proteger ecosistemas únicos (desde los Andes y la costa hasta la Amazonía) al mismo tiempo que empodera a las comunidades nativas y rurales, convirtiendo el patrimonio natural y ancestral en una fuente sostenible de desarrollo para las futuras generaciones.
+                    </p>
+                </div>
+                <div class="value-img-container">
+                    <img src="imagen2.png" alt="Mapa Ilustrativo Perú Ecoturismo">
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SOBRE NOSOTROS -->
+        <section id="nosotros" class="about-section">
+            <div class="container grid-2col">
+                <div class="about-img-frame">
+                    <img src="imagen3.png" alt="Conectamos personas con la megadiversidad del Perú">
+                </div>
+                <div class="about-text">
+                    <span class="badge-tag">◆ Sobre Nosotros</span>
+                    <h2 class="section-title">Conectamos personas con la megadiversidad del Perú</h2>
+                    <p class="section-paragraph">
+                        En <strong>Nativa Perú Eco Tours</strong> creemos en el poder de los viajes para transformar vidas. Ofrecemos experiencias auténticas, sostenibles y responsables que valoran nuestra cultura, nuestra gente y nuestro entorno natural.
+                    </p>
+                    <a href="nosotros/nosotros.html" class="btn-green-pill">Conoce más &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. DESTINOS DESTACADOS -->
+        <section id="destinos" class="destinations-section">
+            <div class="container">
+                <div class="dest-header-flex">
+                    <div>
+                        <span class="badge-tag">◆ Destinos Destacados</span>
+                        <h2 class="section-title" style="margin-bottom:0;">Lugares que te harán volver</h2>
+                    </div>
+                    <a href="destinos/destinos.html" class="link-arrow">Ver todos los destinos &rarr;</a>
+                </div>
+
+                <div class="dest-grid">
+                    <!-- Cusco -->
+                    <div class="dest-card card-cusco">
+                        <div class="dest-thumb">
+                            <img src="machupicchu2.jpg" alt="Cusco">
+                        </div>
+                        <div class="dest-info">
+                            <h3>Cusco</h3>
+                            <p>Historia Viva</p>
+                            <a href="#contacto" class="dest-badge-link"><i class="fa-solid fa-check"></i> Reservar Tour &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Paracas -->
+                    <div class="dest-card card-paracas">
+                        <div class="dest-thumb">
+                            <img src="islasballestas.jpg" alt="Paracas">
+                        </div>
+                        <div class="dest-info">
+                            <h3>Paracas</h3>
+                            <p>Navega las islas ballestas</p>
+                            <a href="#contacto" class="dest-badge-link"><i class="fa-solid fa-check"></i>Reservar Tour &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Tambopata -->
+                    <div class="dest-card card-tambopata">
+                        <div class="dest-thumb">
+                            <img src="tambopata.jpg" alt="Tambopata">
+                        </div>
+                        <div class="dest-info">
+                            <h3>Tambopata</h3>
+                            <p>Aventura en la Selva</p>
+                            <a href="#contacto" class="dest-badge-link"><i class="fa-solid fa-check"></i>Reservar Tour &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Río Amazonas -->
+                    <div class="dest-card card-amazonas">
+                        <div class="dest-thumb">
+                            <img src="amazonas.png" alt="Río Amazonas">
+                        </div>
+                        <div class="dest-info">
+                            <h3>Río Amazonas</h3>
+                            <p>Naturaleza Salvaje</p>
+                            <a href="#contacto" class="dest-badge-link"><i class="fa-solid fa-check"></i>Reservar Tour &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. NUESTRAS EXPERIENCIAS -->
+        <section class="experiences-section">
+            <div class="container">
+                <span class="badge-tag">◆ Nuestras Experiencias</span>
+                <h2 class="section-title">Vive el Perú de forma auténtica</h2>
+                <p class="exp-subtitle">
+                    Tours diseñados para que conectes con la naturaleza, la cultura y las personas locales, mientras contribuyes al desarrollo sostenible de cada comunidad.
+                </p>
+
+                <div class="exp-badges-flex">
+                    <div class="exp-badge-item">
+                        <div class="exp-circle-icon"><i class="fa-solid fa-leaf"></i></div>
+                        <span>Naturaleza</span>
+                    </div>
+                    <div class="exp-badge-item">
+                        <div class="exp-circle-icon"><i class="fa-solid fa-dharmachakra"></i></div>
+                        <span>Cultura</span>
+                    </div>
+                    <div class="exp-badge-item">
+                        <div class="exp-circle-icon"><i class="fa-solid fa-seedling"></i></div>
+                        <span>Sostenibilidad</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. TESTIMONIOS -->
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="text-center">
+                    <span class="badge-tag">◆ Lo que dicen nuestros viajeros</span>
+                    <h2 class="section-title">Experiencias que dejan huella</h2>
+                </div>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="author-info">
+                            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" alt="Carlos Arturo Méndez" class="author-avatar">
+                            <div class="author-name">Carlos Arturo Méndez<br>De la Cruz</div>
+                        </div>
+                        <div class="speech-bubble">
+                            "Fue una experiencia increíble. La organización, los guías y cada detalle superaron nuestras expectativas."
+                            <div class="stars-row">★★★★★</div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="author-info">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="María Fernanda Torres" class="author-avatar">
+                            <div class="author-name">María Fernanda Torres<br>Hurtado</div>
+                        </div>
+                        <div class="speech-bubble">
+                            "Conectar con la cultura andina y la naturaleza fue algo que nunca olvidaré. Totalmente recomendado"
+                            <div class="stars-row">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. FORMULARIO DE OPINIÓN -->
+        <section id="contacto" class="feedback-section">
+            <div class="container">
+                <div class="feedback-box">
+                    <div class="feedback-grid">
+                        <div class="feedback-intro">
+                            <span class="badge-tag">◆ COMPARTE TU EXPERIENCIA</span>
+                            <h2 class="section-title">Tu opinión nos ayuda a seguir creando experiencias inolvidables</h2>
+                            <div class="script-quote-box">
+                                <p>Tu historia también inspira</p>
+                            </div>
+                        </div>
+
+                        <form id="opinionForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="userName">Nombre completo</label>
+                                    <input type="text" id="userName" placeholder="Ingresa tu nombre" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="userEmail">Correo electrónico</label>
+                                    <input type="email" id="userEmail" placeholder="Ingresa tu correo" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="userRating">Calificación</label>
+                                <select id="userRating" required>
+                                    <option value="5">★★★★★ Excelente (5 Estrellas)</option>
+                                    <option value="4">★★★★☆ Muy Bueno (4 Estrellas)</option>
+                                    <option value="3">★★★☆☆ Bueno (3 Estrellas)</option>
+                                    <option value="3">★★☆☆☆ Malo (2 Estrellas)</option>
+                                    <option value="3">★☆☆☆☆ Muy malo (1 Estrellas)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="userOpinion">Tu opinión</label>
+                                <textarea id="userOpinion" rows="4" placeholder="Escribe aquí tu opinión..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-submit-green">Enviar opinión</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. BANNER PRE-FOOTER -->
+        <section class="pre-footer-banner">
+            <div class="container banner-flex">
+                <div>
+                    <span class="banner-top-tag">◆ TU PRÓXIMA AVENTURA TE ESPERA</span>
+                    <h2 class="banner-heading">¿Listo para descubrir el Perú?</h2>
+                    <p class="banner-desc">Vive una experiencia auténtica, sostenible y llena de significado.</p>
+                </div>
+                <a href="#contacto" class="btn-green-pill btn-banner">Reservar Tour &rarr;</a>
+            </div>
+        </section>
+
+        <!-- 10. FOOTER COMPLETO -->
+        <footer class="main-footer">
+            <div class="container footer-cols">
+                <div class="footer-col brand-col">
+                    <img src="logofooter.png" alt="Nativa Perú Eco Tours" class="footer-logo-white">
+                    <!-- Íconos de Redes Sociales -->
+                    <div class="footer-social-icons" aria-label="Redes sociales">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Explora</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="destinos/destinos.html">Destinos</a></li>
+                        <li><a href="nosotros/nosotros.html">Nosotros</a></li>
+                        <li><a href="contactos/contactos.html">Contactos</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <ul class="footer-contact-list">
+                        <li><i class="fa-solid fa-location-dot"></i> <span>Calle Triunfo 393, Lima, Perú (Cerca a Plaza de Armas)</span></li>
+                        <li><i class="fa-solid fa-phone"></i> <span>+51 987 654 321</span></li>
+                        <li><i class="fa-solid fa-envelope"></i> <span>rerservaya@nativaperú.pe</span></li>
+                        <li><i class="fa-solid fa-clock"></i> <span>Lun - Sáb: 9:00 AM - 6:00 PM</span></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Legales y Confianza</h4>
+                    <ul>
+                        <li><a href="#">Términos y condiciones</a></li>
+                        <li><a href="#">Políticas de Privacidad</a></li>
+                        <li><a href="#">Política de Cancelación</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="container footer-bottom-flex">
+                    <div class="pagos" aria-label="Métodos de pago">
+                        <span class="pago-visa">VISA</span>
+                        <span class="pago-mc" aria-label="Mastercard"><i></i><i></i>Mastercard</span>
+                        <span class="pago-yape">Yape</span>
+                        <span class="pago-plin">Plin</span>
+                        <span class="pago-bcp">BCP</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- MODAL / DIALOG PROMOCIONAL DE BIENVENIDA -->
+    <dialog class="dialog dialog-slide-down" id="promoDialog">
+        <div class="dialog-header">
+            <span class="dialog-title">Nativa Perú Eco Tours • Oferta Especial</span>
+            <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="dialog-body">
+            <h2 class="promo-body-title">¡20% de Descuento en Tours de Temporada!</h2>
+            <img src="promocional.jpg" alt="Promoción Nativa Perú Eco Tours" class="promo-dialog-img">
+        </div>
+
+        <div class="dialog-footer">
+            <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Seguir Explorando</button>
+            <button type="button" class="btn-solid theme-success">¡Reservar Ahora!</button>
+        </div>
+    </dialog>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
