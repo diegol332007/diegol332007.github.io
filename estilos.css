@@ -1553,3 +1553,23 @@ body {
         justify-content: center;
     }
 }
+
+* {
+box-sizing: border-box;
+}
+
+img {
+max-width: 100%;
+height: auto;
+}
+
+@media (max-width: 768px) {
+body {
+    padding: 10px;
+}
+
+.contenedor, .row, nav ul {
+    flex-direction: column;
+    width: 100%;
+}
+}
